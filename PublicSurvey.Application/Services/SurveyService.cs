@@ -19,7 +19,6 @@ public class SurveyService : ISurveyService
 
     public async Task<CreateSurveyResponse> CreateSurveyAsync(CreateSurveyRequest request, CancellationToken cancellationToken = default)
     {
-        // Validate that all options have non-empty text
         ValidateRequest(request);
 
         var survey = new Survey

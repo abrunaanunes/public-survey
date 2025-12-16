@@ -30,7 +30,6 @@ body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Navbar Styles */
 .navbar {
   background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
@@ -64,7 +63,6 @@ body {
   transform: translateY(-2px);
 }
 
-/* Button Styles */
 .btn {
   border-radius: 8px;
   padding: 0.6rem 1.5rem;
@@ -113,7 +111,6 @@ body {
   box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
 }
 
-/* Card Styles */
 .card {
   border: none;
   border-radius: 12px;
@@ -138,7 +135,6 @@ body {
   margin-bottom: 1rem;
 }
 
-/* Form Styles */
 .form-control {
   border-radius: 8px;
   border: 2px solid var(--border-color);
@@ -157,7 +153,6 @@ body {
   margin-bottom: 0.5rem;
 }
 
-/* Question Item Styles */
 .question-item {
   background: white;
   border: 2px solid var(--border-color) !important;
@@ -177,7 +172,6 @@ body {
   margin-bottom: 1rem;
 }
 
-/* Input Group Styles */
 .input-group {
   margin-bottom: 0.75rem;
 }
@@ -191,7 +185,6 @@ body {
   border-radius: 0 8px 8px 0;
 }
 
-/* Alert Styles */
 .alert {
   border-radius: 10px;
   border: none;
@@ -203,7 +196,6 @@ body {
   color: #065f46;
 }
 
-/* Footer Styles */
 .footer {
   background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
   color: rgba(255, 255, 255, 0.8);
@@ -220,12 +212,10 @@ body {
   color: white;
 }
 
-/* Container Styles */
 .container {
   max-width: 1200px;
 }
 
-/* Hero Section */
 .hero-section {
   background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
   color: white;
@@ -246,7 +236,6 @@ body {
   opacity: 0.95;
 }
 
-/* Animations */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -262,7 +251,6 @@ body {
   animation: fadeInUp 0.6s ease-out;
 }
 
-/* Radio Button Styles */
 .form-check-input {
   width: 1.25rem;
   height: 1.25rem;
@@ -281,7 +269,6 @@ body {
   font-size: 1rem;
 }
 
-/* Card Header Styles */
 .card-header {
   background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
   color: white;
@@ -296,7 +283,6 @@ body {
   margin: 0;
 }
 
-/* Progress Bar Styles */
 .progress {
   background-color: #e2e8f0;
   border-radius: 8px;
@@ -311,7 +297,6 @@ body {
   font-size: 0.875rem;
 }
 
-/* Form Check Styles */
 .form-check {
   padding: 0.75rem;
   margin-bottom: 0.5rem;
@@ -330,7 +315,6 @@ body {
   font-weight: 500;
 }
 
-/* Icon Circle */
 .icon-circle {
   width: 60px;
   height: 60px;
@@ -344,12 +328,10 @@ body {
   box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
 }
 
-/* Gradient Primary Background */
 .bg-gradient-primary {
   background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
 }
 
-/* Option Item Styles */
 .option-item {
   transition: all 0.3s;
 }
@@ -373,7 +355,6 @@ body {
   border-left: none;
 }
 
-/* Question Item Header */
 .question-item .card-header {
   border-bottom: 2px solid rgba(255, 255, 255, 0.2);
   border-radius: 12px 12px 0 0;
@@ -391,31 +372,26 @@ body {
   transform: scale(1.05);
 }
 
-/* Form Control Large */
 .form-control-lg {
   padding: 1rem 1.25rem;
   font-size: 1.1rem;
   border-radius: 10px;
 }
 
-/* Button Large */
 .btn-lg {
   padding: 0.875rem 2rem;
   font-size: 1.1rem;
   border-radius: 10px;
 }
 
-/* Gap Utility */
 .gap-3 {
   gap: 1rem !important;
 }
 
-/* Font Weight Semibold */
 .fw-semibold {
   font-weight: 600 !important;
 }
 
-/* Alert Danger */
 .alert-danger {
   background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
   border: none;
@@ -424,7 +400,6 @@ body {
   padding: 1rem 1.5rem;
 }
 
-/* Input Group Text */
 .input-group-text {
   border-radius: 8px 0 0 8px;
   background-color: #f8fafc;
@@ -442,7 +417,6 @@ body {
   border-left: none;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .hero-section h1 {
     font-size: 2rem;

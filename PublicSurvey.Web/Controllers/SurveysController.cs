@@ -17,8 +17,6 @@ public class SurveysController : Controller
 
     public IActionResult Index()
     {
-        // Por enquanto, apenas redireciona para criar pesquisa
-        // Em uma versão futura, poderia listar pesquisas existentes
         return RedirectToAction(nameof(Create));
     }
 

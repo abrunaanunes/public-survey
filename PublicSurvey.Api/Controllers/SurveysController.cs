@@ -109,7 +109,6 @@ public class SurveysController : ControllerBase
             return NotFound();
         }
 
-        // Validate that all question IDs and option IDs belong to this survey
         var questionIds = await _context.Questions
             .Where(q => q.SurveyId == id)
             .Select(q => q.Id)
