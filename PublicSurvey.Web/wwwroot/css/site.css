@@ -207,8 +207,7 @@ body {
 .footer {
   background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
   color: rgba(255, 255, 255, 0.8);
-  padding: 1.5rem 0;
-  margin-top: 3rem;
+  padding: 0.15rem 0;
 }
 
 .footer a {
