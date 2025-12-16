@@ -1,7 +1,17 @@
+using PublicSurvey.Web.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Configurar HttpClient para comunicação com a API
+builder.Services.AddHttpClient<ISurveyApiService, SurveyApiService>(client =>
+{
+    var apiUrl = builder.Configuration["ApiSettings:BaseUrl"] ?? "http://localhost:5023";
+    client.BaseAddress = new Uri(apiUrl);
+    client.Timeout = TimeSpan.FromSeconds(30);
+});
 
 var app = builder.Build();
 
