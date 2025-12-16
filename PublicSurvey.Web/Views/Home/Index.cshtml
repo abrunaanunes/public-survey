@@ -1,8 +1,95 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "PublicSurvey - Sistema de Pesquisas";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 mb-3">
+            <i class="bi bi-clipboard-data"></i> PublicSurvey
+        </h1>
+        <p class="lead mb-4">Sistema de criação e gerenciamento de pesquisas públicas</p>
+        <a asp-controller="Surveys" asp-action="Create" class="btn btn-light btn-lg">
+            <i class="bi bi-plus-circle"></i> Criar Nova Pesquisa
+        </a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row mt-5">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="bi bi-file-earmark-plus" style="font-size: 3rem; color: #6366f1;"></i>
+                    </div>
+                    <h5 class="card-title">Criar Nova Pesquisa</h5>
+                    <p class="card-text">
+                        Crie pesquisas personalizadas com múltiplas perguntas e opções de resposta. 
+                        Ideal para coletar feedback e opiniões.
+                    </p>
+                    <a asp-controller="Surveys" asp-action="Create" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> Criar Pesquisa
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="bi bi-info-circle" style="font-size: 3rem; color: #3b82f6;"></i>
+                    </div>
+                    <h5 class="card-title">Sobre o Sistema</h5>
+                    <p class="card-text">
+                        Sistema desenvolvido com .NET 8.0, ASP.NET Core MVC e Web API REST.
+                        Arquitetura em camadas com Entity Framework Core e SQLite.
+                    </p>
+                    <a href="http://localhost:5023/swagger" target="_blank" class="btn btn-info">
+                        <i class="bi bi-code-square"></i> Ver API (Swagger)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4 mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-star"></i> Funcionalidades
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-success me-2" style="font-size: 1.5rem;"></i>
+                                <div>
+                                    <strong>Criação de Pesquisas</strong>
+                                    <p class="text-muted mb-0">Crie pesquisas com múltiplas perguntas</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-success me-2" style="font-size: 1.5rem;"></i>
+                                <div>
+                                    <strong>Coleta de Respostas</strong>
+                                    <p class="text-muted mb-0">Colete respostas de forma simples</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-success me-2" style="font-size: 1.5rem;"></i>
+                                <div>
+                                    <strong>Análise de Dados</strong>
+                                    <p class="text-muted mb-0">Visualize resumos estatísticos</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
