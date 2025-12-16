@@ -1,0 +1,69 @@
+@model PublicSurvey.Application.DTOs.SurveySummaryResponse
+
+@{
+    ViewData["Title"] = "Resumo da Pesquisa";
+}
+
+<div class="container mt-4">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="d-flex align-items-center mb-4">
+        <i class="bi bi-bar-chart" style="font-size: 2rem; color: #6366f1; margin-right: 1rem;"></i>
+        <h2 class="mb-0">Resumo da Pesquisa #@Model.SurveyId</h2>
+    </div>
+    <hr />
+
+    @foreach (var question in Model.Questions)
+    {
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>@question.QuestionText</h5>
+            </div>
+            <div class="card-body">
+                @{
+                    var totalAnswers = question.Options.Sum(o => o.AnswerCount);
+                }
+                <p class="text-muted">Total de respostas: <strong>@totalAnswers</strong></p>
+                
+                @foreach (var option in question.Options)
+                {
+                    var percentage = totalAnswers > 0 ? (option.AnswerCount * 100.0 / totalAnswers) : 0;
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>@option.OptionText</span>
+                            <span><strong>@option.AnswerCount</strong> (@percentage.ToString("F1")%)</span>
+                        </div>
+                        <div class="progress" style="height: 25px; border-radius: 8px;">
+                            <div class="progress-bar" role="progressbar" 
+                                 style="width: @percentage%; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);" 
+                                 aria-valuenow="@option.AnswerCount" 
+                                 aria-valuemin="0" 
+                                 aria-valuemax="@totalAnswers">
+                                @if (percentage > 5)
+                                {
+                                    <span style="color: white; font-weight: 500;">@percentage.ToString("F1")%</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <div class="mb-3">
+        <a asp-action="Details" asp-route-id="@Model.SurveyId" class="btn btn-primary">
+            <i class="bi bi-pencil-square"></i> Responder Pesquisa
+        </a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Voltar
+        </a>
+    </div>
+</div>
+

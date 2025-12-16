@@ -1,0 +1,238 @@
+@model PublicSurvey.Application.DTOs.CreateSurveyRequest
+
+@{
+    ViewData["Title"] = "Criar Pesquisa";
+}
+
+<div class="container mt-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="icon-circle me-3">
+                            <i class="bi bi-file-earmark-plus"></i>
+                        </div>
+                        <div>
+                            <h2 class="mb-0">Criar Nova Pesquisa</h2>
+                            <p class="text-muted mb-0">Preencha os dados abaixo para criar sua pesquisa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <!-- Título da Pesquisa -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <label asp-for="Title" class="form-label fw-bold mb-3">
+                    <i class="bi bi-pencil-square me-2"></i>Título da Pesquisa
+                </label>
+                <input asp-for="Title" class="form-control form-control-lg" placeholder="Ex: Pesquisa de Satisfação do Cliente" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Perguntas Container -->
+        <div id="questions-container">
+            @if (Model.Questions != null && Model.Questions.Any())
+            {
+                for (int i = 0; i < Model.Questions.Count; i++)
+                {
+                    <div class="card question-item mb-4 border-0 shadow-sm">
+                        <div class="card-header bg-gradient-primary text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-question-circle-fill me-2"></i>Pergunta @(i + 1)
+                                </h5>
+                                <button type="button" class="btn btn-light remove-question">
+                                    <i class="bi bi-trash"></i> Remover
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold mb-2">
+                                    <i class="bi bi-chat-left-text me-2"></i>Texto da Pergunta
+                                </label>
+                                <input asp-for="Questions[i].Text" class="form-control" placeholder="Digite sua pergunta aqui..." />
+                                <span asp-validation-for="Questions[i].Text" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="options-container">
+                                <label class="form-label fw-semibold mb-3">
+                                    <i class="bi bi-list-check me-2"></i>Opções de Resposta
+                                </label>
+                                @if (Model.Questions[i].Options != null)
+                                {
+                                    for (int j = 0; j < Model.Questions[i].Options.Count; j++)
+                                    {
+                                        <div class="option-item mb-3">
+                                            <div class="input-group">
+                                                <span class="input-group-text bg-light">
+                                                    <i class="bi bi-circle"></i>
+                                                </span>
+                                                <input asp-for="Questions[i].Options[j]" class="form-control" placeholder="Digite a opção @(j + 1)" />
+                                                <button type="button" class="btn btn-outline-danger remove-option">
+                                                    <i class="bi bi-x-lg"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                                <button type="button" class="btn btn-outline-primary add-option">
+                                    <i class="bi bi-plus-circle me-2"></i>Adicionar Opção
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <button type="button" id="add-question" class="btn btn-primary btn-lg w-100">
+                    <i class="bi bi-plus-circle me-2"></i>Adicionar Nova Pergunta
+                </button>
+            </div>
+        </div>
+
+        <!-- Submit Buttons -->
+        <div class="d-flex gap-3 mb-5">
+            <button type="submit" class="btn btn-success btn-lg flex-fill">
+                <i class="bi bi-check-circle me-2"></i>Criar Pesquisa
+            </button>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-x-circle me-2"></i>Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        let questionIndex = @(Model.Questions?.Count ?? 0);
+
+        document.getElementById('add-question')?.addEventListener('click', function() {
+            const container = document.getElementById('questions-container');
+            const questionHtml = `
+                <div class="card question-item mb-4 border-0 shadow-sm">
+                    <div class="card-header bg-gradient-primary text-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                <i class="bi bi-question-circle-fill me-2"></i>Pergunta ${questionIndex + 1}
+                            </h5>
+                            <button type="button" class="btn btn-light remove-question">
+                                <i class="bi bi-trash"></i> Remover
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold mb-2">
+                                <i class="bi bi-chat-left-text me-2"></i>Texto da Pergunta
+                            </label>
+                            <input name="Questions[${questionIndex}].Text" class="form-control" placeholder="Digite sua pergunta aqui..." required />
+                        </div>
+                        <div class="options-container">
+                            <label class="form-label fw-semibold mb-3">
+                                <i class="bi bi-list-check me-2"></i>Opções de Resposta
+                            </label>
+                            <div class="option-item mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="bi bi-circle"></i>
+                                    </span>
+                                    <input name="Questions[${questionIndex}].Options[0]" class="form-control" placeholder="Digite a opção 1" required />
+                                    <button type="button" class="btn btn-outline-danger remove-option">
+                                        <i class="bi bi-x-lg"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="option-item mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="bi bi-circle"></i>
+                                    </span>
+                                    <input name="Questions[${questionIndex}].Options[1]" class="form-control" placeholder="Digite a opção 2" required />
+                                    <button type="button" class="btn btn-outline-danger remove-option">
+                                        <i class="bi bi-x-lg"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-outline-primary add-option">
+                                <i class="bi bi-plus-circle me-2"></i>Adicionar Opção
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', questionHtml);
+            questionIndex++;
+        });
+
+        document.addEventListener('click', function(e) {
+            // Adicionar opção
+            const addOptionBtn = e.target.closest('.add-option');
+            if (addOptionBtn) {
+                const optionsContainer = addOptionBtn.previousElementSibling;
+                const optionIndex = optionsContainer.querySelectorAll('.option-item').length;
+                const questionItem = addOptionBtn.closest('.question-item');
+                const questionIndex = Array.from(questionItem.parentElement.children).indexOf(questionItem);
+                const optionHtml = `
+                    <div class="option-item mb-3">
+                        <div class="input-group">
+                            <span class="input-group-text bg-light">
+                                <i class="bi bi-circle"></i>
+                            </span>
+                            <input name="Questions[${questionIndex}].Options[${optionIndex}]" class="form-control" placeholder="Digite a opção ${optionIndex + 1}" required />
+                            <button type="button" class="btn btn-outline-danger remove-option">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                addOptionBtn.insertAdjacentHTML('beforebegin', optionHtml);
+            }
+
+            // Remover opção
+            const removeOptionBtn = e.target.closest('.remove-option');
+            if (removeOptionBtn) {
+                const optionItem = removeOptionBtn.closest('.option-item');
+                const optionsContainer = optionItem.parentElement;
+                if (optionsContainer.querySelectorAll('.option-item').length > 2) {
+                    optionItem.remove();
+                } else {
+                    alert('Cada pergunta deve ter pelo menos 2 opções.');
+                }
+            }
+
+            // Remover pergunta
+            const removeQuestionBtn = e.target.closest('.remove-question');
+            if (removeQuestionBtn) {
+                const questionItem = removeQuestionBtn.closest('.question-item');
+                const container = document.getElementById('questions-container');
+                if (container.children.length > 0) {
+                    questionItem.remove();
+                    // Renumerar perguntas
+                    Array.from(container.children).forEach((item, index) => {
+                        const h5 = item.querySelector('.card-header h5');
+                        if (h5) {
+                            h5.innerHTML = `<i class="bi bi-question-circle-fill me-2"></i>Pergunta ${index + 1}`;
+                        }
+                    });
+                } else {
+                    alert('A pesquisa deve ter pelo menos uma pergunta.');
+                }
+            }
+        });
+    </script>
+}
+
