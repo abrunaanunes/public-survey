@@ -1,0 +1,44 @@
+@startuml
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title PublicSurvey - Diagrama de Camadas (C4 Container)
+
+Person(user, "Usuário", "Responde pesquisas e visualiza pesquisas públicas")
+
+Person(admin, "Administrador", "Cria e gerencia pesquisas")
+
+System_Boundary(ps, "PublicSurvey") {
+
+  Container(web, "PublicSurvey.Web", "ASP.NET Core MVC", "Frontend server-side (Razor) que consome a API via HTTP/JSON")
+
+  Container(api, "PublicSurvey.Api", "ASP.NET Core Web API", "API REST (Swagger/OpenAPI) para gerenciar pesquisas e respostas")
+
+  Container(app, "PublicSurvey.Application", ".NET (C#)", "Serviços de aplicação e DTOs (orquestra regras e casos de uso)")
+
+  Container(data, "PublicSurvey.Data", "EF Core 8", "Persistência e acesso a dados (DbContext, Migrations)")
+
+  Container(domain, "PublicSurvey.Domain", ".NET (C#)", "Entidades e regras de domínio (Survey, Question, Option, Answer)")
+
+  ContainerDb(db, "SQLite", "SQLite", "Banco de dados (arquivo local)")
+
+  Rel(user, web, "Usa", "HTTPS")
+
+  Rel(admin, web, "Usa", "HTTPS")
+
+  Rel(web, api, "Consome", "HTTP/JSON")
+
+  Rel(api, app, "Chama serviços", "In-process")
+
+  Rel(app, data, "Usa", "In-process")
+
+  Rel(app, domain, "Manipula entidades", "In-process")
+
+  Rel(data, domain, "Mapeia entidades", "In-process")
+
+  Rel(data, db, "Lê/escreve", "SQL via EF Core")
+
+}
+
+@enduml
+
